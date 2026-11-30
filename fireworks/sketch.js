@@ -37,8 +37,8 @@ class Firework {
   }
 
   draw() {
-    fill(127,127,127);
-    circle(this.x, this.y, 10);
+    fill(200,200,200);
+    circle(this.x, this.y, 3);
   }
 }
 
