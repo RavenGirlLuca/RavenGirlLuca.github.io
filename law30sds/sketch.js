@@ -1,17 +1,23 @@
 async function setup() {
-  createCanvas(windowWidth, windowHeight);
-  await loadJSONs()
+  let { w, h } = calculateCanvasSize();
+  createCanvas(w, h);
+  await loadJSONs();
 }
 
 function draw() {
   background(220);
-  drawDialog();
+  if (state === "DIALOG") {
+    drawDialog();
+  }
 }
 
 function keyPressed() {
   if (keyCode === 13) {
-    currentDialog         = currentCase.name;
-    currentDialogPos      = 0;
-    currentDialogDelayPos = 0;
+    if (state === "DIALOG") {
+      currentText         = currentCase.days[currentDay].sections[currentSection].dialogs[0].text;
+      currentTextDelay    = currentCase.days[0].sections[0].dialogs[0].speed;
+      currentTextPos      = 0;
+      currentTextDelayPos = 0;
+    }
   }
 }

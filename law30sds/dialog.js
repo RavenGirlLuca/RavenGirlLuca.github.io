@@ -1,12 +1,12 @@
 function drawDialog() {
-    text(currentDialog.substring(0, currentDialogPos), 50, 50);
+  text(currentText.substring(0, currentTextPos), 50, 50);
 
-    if (currentDialogPos < currentDialog.length) {
-        currentDialogDelayPos++;
+  if (currentTextPos < currentText.length) {
+    currentTextDelayPos++;
         
-        if (currentDialogDelayPos >= currentDialogDelay) {
-          currentDialogPos++;
-          currentDialogDelayPos = 0;
-        }
-      }
+    if (currentTextDelayPos >= currentTextDelay) {
+      currentTextPos++;
+      currentTextDelayPos = 0;
+    }
+  }
 }

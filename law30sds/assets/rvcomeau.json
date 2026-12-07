@@ -1,3 +1,36 @@
 {
-    "name" : "Blah Blah Blah\nThis is a text test\nBlah Blam Blah :3"
+    "days" : [
+        {
+            "name" : "Meetings",
+            "date" : "I Dunno",
+            "sections" : [
+                {
+                    "state" : "DIALOG",
+                    "dialogs" : [
+                        {
+                            "name": "Some White Dude",
+                            "text": "Blah Blah Blah.\nMore Yapping\nYap Balh Num Num\nThere Will be a Max of 4 Sentences",
+                            "image" : "",
+                            "speed" : 0
+                        },
+                        {
+                            "name": "Another White Dude",
+                            "text": "This is Just here\nTo test Multiple Lines Of Dialog",
+                            "image" : "",
+                            "speed" : 6
+                        }
+                    ]
+                },
+                {
+                    "state" : "DIALOG"
+                },
+                {
+
+                }
+            ]
+        },
+        {
+
+        }
+    ]    
 }
