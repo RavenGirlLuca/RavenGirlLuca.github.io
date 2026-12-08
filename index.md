@@ -16,6 +16,7 @@
 - [Walker](walker)
 - [Firework](firework)
 - [Ball OOP](balloop)
+- [Inher](inheritence)
 
 ## PROJECTS
 - [Interactive Scene](scene)

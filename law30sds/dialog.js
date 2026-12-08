@@ -14,9 +14,9 @@ function drawDialog() {
     push();
 
     //DRAWS BG AND CHARACTER
-    image(currentBG, 0, 0, width, height)
-    image(currentMG, 0, 0, width, height)
-    image(currentFG, 0, 0, width, height)
+    image(currentBG, 0, 0, width, height);
+    image(currentMG, 0, 0, width, height);
+    image(currentFG, 0, 0, width, height);
 
     //DIALOG BOX
     fill(13,0,25,210);
@@ -39,7 +39,7 @@ function drawDialog() {
     text(
       currentName,
       16 * WINDOWMULTIPLIER, 
-      height * (3/5) + (40 * WINDOWMULTIPLIER)
+      height * (3/5) + 40 * WINDOWMULTIPLIER
     );
 
     //TEXT/DIALOG
@@ -48,7 +48,7 @@ function drawDialog() {
     text(
       currentText.substring(0 ,currentTextPos),
       64 * WINDOWMULTIPLIER, 
-      height * (3/5) + (height * (2/11)) + (25 * WINDOWMULTIPLIER)
+      height * (3/5) + height * (2/11) + 25 * WINDOWMULTIPLIER
     );
 
     //ENTER TO GO TO NEXT DIALOG
@@ -57,8 +57,8 @@ function drawDialog() {
 
       text(
         "[ENTER]",
-        width - (16 * WINDOWMULTIPLIER), 
-        height * (4/5) + (64 * WINDOWMULTIPLIER)
+        width - 16 * WINDOWMULTIPLIER, 
+        height * (4/5) + 64 * WINDOWMULTIPLIER
       );
     }
 

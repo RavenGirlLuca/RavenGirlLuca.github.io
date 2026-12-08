@@ -23,18 +23,16 @@ async function setup() {
 function draw() {
   background(0);
 
-  console.log(lookupTable);
-
   if (state === "DIALOG") {
     drawDialog();
   }
 
   else if (state === 'CHOICE') {
-
+    drawChoice();
   }
 
-  else if (state === 'EVIDENCE') {
-
+  else if (state === 'CROSSEXAMINE') {
+    drawCrossExamine();
   }
 }
 
@@ -57,7 +55,7 @@ function keyPressed() {
           currentSection++;
           currentTextPos      = 0;
           currentTextDelayPos = 0;
-          currentDialog      = 0
+          currentDialog      = 0;
 
           state = currentCase.days[currentDay].sections[currentSection].state;
         }
@@ -65,6 +63,16 @@ function keyPressed() {
       else {
         currentTextPos = currentText.length;
       }
+    }
+  }
+  if (keyCode === 38) {
+    if (state === "CHOICE") {
+      console.log("UP");
+    }
+  }
+  if (keyCode === 40) {
+    if (state === "CHOICE") {
+      console.log("DOWN");
     }
   }
 }
