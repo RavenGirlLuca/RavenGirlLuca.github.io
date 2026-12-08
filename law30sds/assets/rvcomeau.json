@@ -10,19 +10,28 @@
                         {
                             "name": "Some White Dude",
                             "text": "Blah Blah Blah.\nMore Yapping\nYap Balh Num Num\nThere Will be a Max of 4 Sentences",
-                            "image" : "",
-                            "speed" : 0
+                            "image" : "defendantImg",
+                            "background" : "defendantBG",
+                            "speed" : 2
                         },
                         {
                             "name": "Another White Dude",
                             "text": "This is Just here\nTo test Multiple Lines Of Dialog",
-                            "image" : "",
-                            "speed" : 6
+                            "image" : "prosecuterImg",
+                            "background" : "prosecuterBG",
+                            "speed" : 1
+                        },
+                        {
+                            "name": "Cool White Dude",
+                            "text": "Im the Judge",
+                            "image" : "judgeImg",
+                            "background" : "judgeBG",
+                            "speed" : 3
                         }
                     ]
                 },
                 {
-                    "state" : "DIALOG"
+
                 },
                 {
 
