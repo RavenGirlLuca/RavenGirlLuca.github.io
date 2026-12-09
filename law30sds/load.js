@@ -1,7 +1,7 @@
 //GLOBAL VARIABLES
 
 let state = "DIALOG";
-let mouseIsClicked
+let mouseIsClicked;
 
 let currentName         = "";
 let currentText         = "";
@@ -20,6 +20,11 @@ let currentFG;
 
 let currentChoice = 0;
 
+//SUBSTATE VARIABLES
+
+let substate = "null";
+let substateCounter = 0;
+
 //LOAD IAMGES
 
 let defendantBG;
@@ -28,6 +33,7 @@ let judgeBG;
 let defendantImg;
 let prosecuterImg;
 let judgeImg;
+let objectionImg;
 
 async function loadImages() {
   //Load Images
@@ -49,6 +55,8 @@ async function loadImages() {
   defendantImg = await loadImage('/law30sds/assets/programmerArt/defendantMG.png');
   prosecuterImg = await loadImage('/law30sds/assets/programmerArt/prosecuterMG.png');
   judgeImg = await loadImage('/law30sds/assets/programmerArt/judgeMG.png');
+
+  objectionImg = await loadImage('/law30sds/assets/programmerArt/objection.png');
 }
 
 //LOAD JSON
@@ -66,7 +74,7 @@ let umbara;
 
 async function loadFonts() {
   //Load Fonts
-  umbara = await loadFont('/law30sds/assets/fonts/Umbara.otf')
+  umbara = await loadFont('/law30sds/assets/fonts/Umbara.otf');
 }
 
 //LOOKUP TABLE
@@ -81,5 +89,5 @@ function buildLookupTable() {
     defendantImg,
     prosecuterImg,
     judgeImg
-  }
+  };
 }

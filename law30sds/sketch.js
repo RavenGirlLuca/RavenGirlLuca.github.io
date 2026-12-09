@@ -35,6 +35,10 @@ function draw() {
     drawCrossExamine();
   }
 
+  if (substateCounter > 0) {
+    drawSubstate();
+  }
+
   mouseIsClicked = false;
 }
 
@@ -210,7 +214,7 @@ function keyPressed() {
   if (keyCode === 32) {
     if (state === "CROSSEXAMINE") {
       if (currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog - 1].isObjectable === true) {
-        currentSavedDialog  = currentDialog - 1
+        currentSavedDialog  = currentDialog - 1;
         currentDialog       = 0;
         state               = currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.state;
         currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].name;
@@ -220,9 +224,11 @@ function keyPressed() {
         currentMG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].image];
         currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].background][1];
         currentDialog++;
+        substate = "OBJECTION";
+        substateCounter = 120;
       }
       else {
-        state = "FALSEOBJECTION"
+        state = "FALSEOBJECTION";
         currentTextPos      = 0;
         currentTextDelayPos = 0;
         currentDialog       = 0;
@@ -234,12 +240,14 @@ function keyPressed() {
         currentMG           = lookupTable[currentCase.falseObjection[currentDialog].image];
         currentFG           = lookupTable[currentCase.falseObjection[currentDialog].background][1];
         currentDialog++;
+        substate = "OBJECTION";
+        substateCounter = 60;
       }
     }
   }
   if (keyCode === 38) {
     if (state === "CHOICE") {
-      currentChoice--
+      currentChoice--;
       if (currentChoice < 0) {
         currentChoice = currentCase.days[currentDay].sections[currentSection].choices.length - 1;
       }
@@ -247,7 +255,7 @@ function keyPressed() {
   }
   if (keyCode === 40) {
     if (state === "CHOICE") {
-      currentChoice++
+      currentChoice++;
       if (currentChoice >= currentCase.days[currentDay].sections[currentSection].choices.length) {
         currentChoice = 0;
       }
