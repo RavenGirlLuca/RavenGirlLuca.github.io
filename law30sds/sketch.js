@@ -23,7 +23,7 @@ async function setup() {
 function draw() {
   background(0);
 
-  if (state === "DIALOG") {
+  if (state === "DIALOG" || state === 'CHOICEDIALOG' || state ===  'RESULTDIALOG' || state === "FALSEOBJECTION") {
     drawDialog();
   }
 
@@ -34,11 +34,17 @@ function draw() {
   else if (state === 'CROSSEXAMINE') {
     drawCrossExamine();
   }
+
+  mouseIsClicked = false;
+}
+
+function mouseClicked() {
+  mouseIsClicked = true;
 }
 
 function keyPressed() {
   if (keyCode === 13) {
-    if (state === "DIALOG") {
+    if (state === "DIALOG" || state ===  "CROSSEXAMINE") {
       if (currentTextPos >= currentText.length) {
         if (currentDialog    < currentCase.days[currentDay].sections[currentSection].dialogs.length) {
           currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].name;
@@ -52,27 +58,199 @@ function keyPressed() {
           currentDialog++;
         }
         else {
-          currentSection++;
+          if (currentCase.days[currentDay].sections[currentSection].gotoSection) {
+            currentSection = currentCase.days[currentDay].sections[currentSection].gotoSection;
+          }
+          else {
+            currentSection++;
+          }
           currentTextPos      = 0;
           currentTextDelayPos = 0;
-          currentDialog      = 0;
+          currentDialog       = 0;
 
           state = currentCase.days[currentDay].sections[currentSection].state;
+          if (state === "DIALOG" || state ===  "CROSSEXAMINE") {
+            currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].name;
+            currentText         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].text;
+            currentTextDelay    = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].speed;
+            currentBG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][0];
+            currentMG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].image];
+            currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][1];
+            currentTextPos      = 0;
+            currentTextDelayPos = 0;
+            currentDialog++;
+          }
         }
       }
       else {
         currentTextPos = currentText.length;
       }
     }
+    else if (state === "RESULTDIALOG") {
+      if (currentTextPos >= currentText.length) {
+        if (currentDialog    < currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs.length) {
+          currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].name;
+          currentText         = currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].text;
+          currentTextDelay    = currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].speed;
+          currentBG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].background][0];
+          currentMG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].image];
+          currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].background][1];
+          currentTextPos      = 0;
+          currentTextDelayPos = 0;
+          currentDialog++;
+        }
+        else {
+          currentTextPos      = 0;
+          currentTextDelayPos = 0;
+          currentDialog       = 0;
+
+          state = "CROSSEXAMINE";
+          if (state === "DIALOG" || state ===  "CROSSEXAMINE") {
+            currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].name;
+            currentText         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].text;
+            currentTextDelay    = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].speed;
+            currentBG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][0];
+            currentMG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].image];
+            currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][1];
+            currentTextPos      = 0;
+            currentTextDelayPos = 0;
+            currentDialog++;
+          }
+        }
+      }
+      else {
+        currentTextPos = currentText.length;
+      }
+    }
+    else if (state === "FALSEOBJECTION") {
+      if (currentTextPos >= currentText.length) {
+        if (currentDialog    < currentCase.falseObjection.length) {
+          currentName         = currentCase.falseObjection[currentDialog].name;
+          currentText         = currentCase.falseObjection[currentDialog].text;
+          currentTextDelay    = currentCase.falseObjection[currentDialog].speed;
+          currentBG           = lookupTable[currentCase.falseObjection[currentDialog].background][0];
+          currentMG           = lookupTable[currentCase.falseObjection[currentDialog].image];
+          currentFG           = lookupTable[currentCase.falseObjection[currentDialog].background][1];
+          currentTextPos      = 0;
+          currentTextDelayPos = 0;
+          currentDialog++;
+        }
+        else {
+          currentTextPos      = 0;
+          currentTextDelayPos = 0;
+          currentDialog       = 0;
+
+          state = "CROSSEXAMINE";
+          if (state === "DIALOG" || state ===  "CROSSEXAMINE") {
+            currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].name;
+            currentText         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].text;
+            currentTextDelay    = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].speed;
+            currentBG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][0];
+            currentMG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].image];
+            currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][1];
+            currentTextPos      = 0;
+            currentTextDelayPos = 0;
+            currentDialog++;
+          }
+        }
+      }
+      else {
+        currentTextPos = currentText.length;
+      }
+    }
+    else if (state === "CHOICEDIALOG") {
+      if (currentTextPos >= currentText.length) {
+        if (currentDialog    < currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs.length) {
+          currentName         = currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].name;
+          currentText         = currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].text;
+          currentTextDelay    = currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].speed;
+          currentBG           = lookupTable[currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].background][0];
+          currentMG           = lookupTable[currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].image];
+          currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].background][1];
+          currentTextPos      = 0;
+          currentTextDelayPos = 0;
+          currentDialog++;
+        }
+        else {
+          currentSection      = currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.gotoSection;
+          currentTextPos      = 0;
+          currentTextDelayPos = 0;
+          currentDialog       = 0;
+
+          state = currentCase.days[currentDay].sections[currentSection].state;
+
+          if (state === "DIALOG" || state ===  "CROSSEXAMINE") {
+            currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].name;
+            currentText         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].text;
+            currentTextDelay    = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].speed;
+            currentBG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][0];
+            currentMG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].image];
+            currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][1];
+            currentTextPos      = 0;
+            currentTextDelayPos = 0;
+            currentDialog++;
+          }
+        }
+      }
+      else {
+        currentTextPos = currentText.length;
+      }
+    }
+    else if (state === "CHOICE") {
+      state               = currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.state;
+      currentName         = currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].name;
+      currentText         = currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].text;
+      currentTextDelay    = currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].speed;
+      currentBG           = lookupTable[currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].background][0];
+      currentMG           = lookupTable[currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].image];
+      currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].choices[currentChoice].dialog.dialogs[currentDialog].background][1];
+      currentDialog++;
+    }
+  }
+  if (keyCode === 32) {
+    if (state === "CROSSEXAMINE") {
+      if (currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog - 1].isObjectable === true) {
+        currentSavedDialog  = currentDialog - 1
+        currentDialog       = 0;
+        state               = currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.state;
+        currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].name;
+        currentText         = currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].text;
+        currentTextDelay    = currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].speed;
+        currentBG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].background][0];
+        currentMG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].image];
+        currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].background][1];
+        currentDialog++;
+      }
+      else {
+        state = "FALSEOBJECTION"
+        currentTextPos      = 0;
+        currentTextDelayPos = 0;
+        currentDialog       = 0;
+
+        currentName         = currentCase.falseObjection[currentDialog].name;
+        currentText         = currentCase.falseObjection[currentDialog].text;
+        currentTextDelay    = currentCase.falseObjection[currentDialog].speed;
+        currentBG           = lookupTable[currentCase.falseObjection[currentDialog].background][0];
+        currentMG           = lookupTable[currentCase.falseObjection[currentDialog].image];
+        currentFG           = lookupTable[currentCase.falseObjection[currentDialog].background][1];
+        currentDialog++;
+      }
+    }
   }
   if (keyCode === 38) {
     if (state === "CHOICE") {
-      console.log("UP");
+      currentChoice--
+      if (currentChoice < 0) {
+        currentChoice = currentCase.days[currentDay].sections[currentSection].choices.length - 1;
+      }
     }
   }
   if (keyCode === 40) {
     if (state === "CHOICE") {
-      console.log("DOWN");
+      currentChoice++
+      if (currentChoice >= currentCase.days[currentDay].sections[currentSection].choices.length) {
+        currentChoice = 0;
+      }
     }
   }
 }

@@ -1,6 +1,7 @@
 //GLOBAL VARIABLES
 
 let state = "DIALOG";
+let mouseIsClicked
 
 let currentName         = "";
 let currentText         = "";
@@ -11,10 +12,13 @@ let currentTextDelayPos = 0;
 let currentDay = 0;
 let currentSection = 0;
 let currentDialog = 0;
+let currentSavedDialog;
 
 let currentBG;
 let currentMG;
 let currentFG;
+
+let currentChoice = 0;
 
 //LOAD IAMGES
 
