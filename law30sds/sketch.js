@@ -52,7 +52,7 @@ function startMenu() {
   pop();
 
   if (mouseIsClicked) {
-    state = "DIALOG"
+    state = "DIALOG";
     currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].name;
     currentText         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].text;
     currentTextDelay    = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].speed;
@@ -144,7 +144,7 @@ function keyPressed() {
           currentTextDelayPos = 0;
           currentDialog       = 0;
 
-          state = "CROSSEXAMINE";
+          state = currentCase.days[currentDay].sections[currentSection].state;
           if (state === "DIALOG" || state ===  "CROSSEXAMINE") {
             currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].name;
             currentText         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].text;

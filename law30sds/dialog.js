@@ -8,7 +8,7 @@ function drawDialog() {
       currentTextDelayPos = 0;
 
       try {
-        if (currentTextPos % 2 == 0) {
+        if (currentTextPos % 2 === 0) {
           bip.play();
         }
       }

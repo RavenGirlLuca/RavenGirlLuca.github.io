@@ -1,0 +1,254 @@
+{
+    "falseObjection" : [
+        {
+            "name" : "Defendant",
+            "text": "I OBJECT!!!",
+            "image" : "defendantImg",
+            "background" : "defendantBG",
+            "speed" : 2
+        },
+        {
+            "name" : "Judge",
+            "text": "To what exactly?",
+            "image" : "judgeImg",
+            "background" : "judgeBG",
+            "speed" : 2
+        },
+        {
+            "name" : "Defendant",
+            "text": "Umm.....\nI Dunno",
+            "image" : "defendantImg",
+            "background" : "defendantBG",
+            "speed" : 4
+        },
+        {
+            "name" : "Judge",
+            "text": "OVERRULED!",
+            "image" : "judgeImg",
+            "background" : "judgeBG",
+            "substate" : "OVERRULED",
+            "speed" : 2
+        }
+    ],
+
+    "days" : [
+        {
+            "name" : "Day 1",
+            "date" : "August 25, 2016",
+            "sections" : [
+                {
+                    "state" : "DIALOG",
+                    "dialogs" : [
+                        {
+                            "name": "Defendant",
+                            "text": "Blah Blah Blah.\nMore Yapping\nYap Balh Num Num\nThere Will be a Max of 4 Sentences",
+                            "image" : "defendantImg",
+                            "background" : "defendantBG",
+                            "speed" : 2
+                        },
+                        {
+                            "name": "Prosecution",
+                            "text": "This is Just here\nTo test Multiple Lines Of Dialog",
+                            "image" : "prosecuterImg",
+                            "background" : "prosecuterBG",
+                            "speed" : 1
+                        },
+                        {
+                            "name": "Judge",
+                            "text": "Im the Judge",
+                            "image" : "judgeImg",
+                            "background" : "judgeBG",
+                            "speed" : 3
+                        }
+                    ]
+                },
+                {
+                    "state" : "CHOICE",
+                    "image" : "defendantImg",
+                    "background" : "defendantBG",
+                    "choices" : [
+                        {
+                            "name": "Choice 1",
+                            "description" : "Blah Blah Blah\nThere will be\n3 Lines for descriptions",
+                            "dialog" : {
+                                "state" : "CHOICEDIALOG",
+                                "gotoSection" : 1,
+                                "dialogs" : [
+                                    {
+                                        "name": "Defendant",
+                                        "text": "Blah Blah Blah.\nMore Yapping\nYap Balh Num Num\nThere Will be a Max of 4 Sentences",
+                                        "image" : "defendantImg",
+                                        "background" : "defendantBG",
+                                        "speed" : 2
+                                    },
+                                    {
+                                        "name": "Prosecution",
+                                        "text": "This is Just here\nTo test Multiple Lines Of Dialog",
+                                        "image" : "prosecuterImg",
+                                        "background" : "prosecuterBG",
+                                        "speed" : 1
+                                    },
+                                    {
+                                        "name": "Prosecution",
+                                        "text": ":3 This is Just here\nTo test Multiple Lines Of Dialog",
+                                        "image" : "prosecuterImg",
+                                        "background" : "prosecuterBG",
+                                        "speed" : 1
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Choice 2",
+                            "description" : "Blah Blah Blah\nThere will be\n3 Lines for descriptions (C2)",
+                            "dialog" : {
+                                "state" : "CHOICEDIALOG",
+                                "gotoSection" : 3,
+                                "dialogs" : [
+                                    {
+                                        "name": "Defendant",
+                                        "text": "Blah Blah Blah.\nMore Yapping\nYap Balh Num Num\nThere Will be a Max of 4 Sentences",
+                                        "image" : "defendantImg",
+                                        "background" : "defendantBG",
+                                        "speed" : 2
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Choice 3",
+                            "description" : "Blah Blah Blah\nThere will be\n3 Lines for descriptions (C3)",
+                            "dialog" : {
+                                "state" : "CHOICEDIALOG",
+                                "gotoSection" : 0,
+                                "dialogs" : [
+                                    {
+                                        "name": "Defendant",
+                                        "text": "Blah Blah Blah.\nMore Yapping\nThis is Choice 3\nThere Will be a Max of 4 Sentences",
+                                        "image" : "defendantImg",
+                                        "background" : "defendantBG",
+                                        "speed" : 2
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Choice 4",
+                            "description" : "Blah Blah Blah\nThere will be\n3 Lines for descriptions (C4)",
+                            "dialog" : {
+                                "state" : "CHOICEDIALOG",
+                                "gotoSection" : 2,
+                                "dialogs" : [
+                                    {
+                                        "name": "Defendant",
+                                        "text": "Blah Blah Blah.\nMore Yapping\nThis is Choice 4\nThere Will be a Max of 4 Sentences",
+                                        "image" : "defendantImg",
+                                        "background" : "defendantBG",
+                                        "speed" : 2
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "state" : "DIALOG",
+                    "gotoSection" : 4,
+                    "dialogs" : [
+                        {
+                            "name": "Defendant",
+                            "text": "This is here to test Sections Jumps",
+                            "image" : "defendantImg",
+                            "background" : "defendantBG",
+                            "speed" : 2
+                        }
+                    ]
+                },
+                {
+                    "state" : "CROSSEXAMINE",
+                    "gotoSection" : 1,
+                    "dialogs" : [
+                        {
+                            "name": "Defendant",
+                            "text": "Blah Blah Blah.\nMore Yapping\nYap Balh Num Num\nThere Will be a Max of 4 Sentences",
+                            "image" : "defendantImg",
+                            "background" : "defendantBG",
+                            "isObjectable" : false,
+                            "speed" : 2
+                        },
+                        {
+                            "name": "Prosecution",
+                            "text": "This is Just here\nTo test Multiple Lines Of Dialog",
+                            "image" : "prosecuterImg",
+                            "background" : "prosecuterBG",
+                            "isObjectable" : true,
+                            "speed" : 1,
+                            "result" : 
+                            {
+                                "state" : "RESULTDIALOG",
+                                "objectionType" : "HEARSAY!",
+                                "gotoSection" : 1,
+                                "dialogs" : [
+                                    {
+                                        "name": "Defendant",
+                                        "text": "I OBJECT!!!",
+                                        "image" : "defendantImg",
+                                        "background" : "defendantBG",
+                                        "speed" : 2
+                                    },
+                                    {
+                                        "name": "Prosecution",
+                                        "text": "WHAT!?!",
+                                        "image" : "prosecuterImg",
+                                        "background" : "prosecuterBG",
+                                        "speed" : 2
+                                    },
+                                    {
+                                        "name": "Judge",
+                                        "text": "Sustained",
+                                        "image" : "judgeImg",
+                                        "background" : "judgeBG",
+                                        "substate" : "SUSTAINED",
+                                        "speed" : 2
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Judge",
+                            "text": "Im the Judge",
+                            "image" : "judgeImg",
+                            "background" : "judgeBG",
+                            "isObjectable" : false,
+                            "speed" : 3
+                        }
+                    ]
+                },
+                {
+                    "state" : "DIALOG",
+                    "gotoSection" : 1,
+                    "dialogs" : [
+                        {
+                            "name": "Defendant",
+                            "text": "This is Also here to test Sections Jumps",
+                            "image" : "defendantImg",
+                            "background" : "defendantBG",
+                            "speed" : 2
+                        },
+                        {
+                            "name": "Prosecution",
+                            "text": "I OBJECT!!!",
+                            "image" : "prosecuterImg",
+                            "background" : "prosecuterBG",
+                            "substate" : "OBJECTIONCROWN",
+                            "speed" : 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+
+        }
+    ]    
+}
