@@ -7,23 +7,22 @@ async function setup() {
   await loadJSONs();
   await loadImages();
   await loadFonts();
+  await loadAudio();
 
   buildLookupTable();
 
   //THIS IS FOR TEMP TESTING
-  currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].name;
-  currentText         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].text;
-  currentTextDelay    = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].speed;
-  currentBG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][0];
-  currentMG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].image];
-  currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][1];
-  currentDialog++;
+  
 }
 
 function draw() {
   background(0);
 
-  if (state === "DIALOG" || state === 'CHOICEDIALOG' || state ===  'RESULTDIALOG' || state === "FALSEOBJECTION") {
+  if (state === "START") {
+    startMenu();
+  }
+
+  else if (state === "DIALOG" || state === 'CHOICEDIALOG' || state ===  'RESULTDIALOG' || state === "FALSEOBJECTION") {
     drawDialog();
   }
 
@@ -40,6 +39,28 @@ function draw() {
   }
 
   mouseIsClicked = false;
+}
+
+function startMenu() {
+  push();
+
+  fill(255);
+  textAlign(CENTER,CENTER);
+  textSize(50*WINDOWMULTIPLIER);
+  text("CLICK TO START",width/2,height/2);
+
+  pop();
+
+  if (mouseIsClicked) {
+    state = "DIALOG"
+    currentName         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].name;
+    currentText         = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].text;
+    currentTextDelay    = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].speed;
+    currentBG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][0];
+    currentMG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].image];
+    currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][1];
+    currentDialog++;
+  }
 }
 
 function mouseClicked() {
@@ -59,6 +80,10 @@ function keyPressed() {
           currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].background][1];
           currentTextPos      = 0;
           currentTextDelayPos = 0;
+          if (currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].substate) {
+            substate = currentCase.days[currentDay].sections[currentSection].dialogs[currentDialog].substate;
+            substateCounter = 60;
+          }
           currentDialog++;
         }
         else {
@@ -101,9 +126,20 @@ function keyPressed() {
           currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].background][1];
           currentTextPos      = 0;
           currentTextDelayPos = 0;
+          if (currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].substate) {
+            substate = currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].substate;
+            substateCounter = 60;
+          }
           currentDialog++;
         }
         else {
+          if (currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.gotoSection) {
+            currentSection = currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.gotoSection;
+          }
+          else {
+            currentSection++;
+          }
+
           currentTextPos      = 0;
           currentTextDelayPos = 0;
           currentDialog       = 0;
@@ -138,6 +174,10 @@ function keyPressed() {
           currentTextPos      = 0;
           currentTextDelayPos = 0;
           currentDialog++;
+          if (currentDialog === currentCase.falseObjection.length) {
+            substate = "OVERRULED";
+            substateCounter = 60;
+          }
         }
         else {
           currentTextPos      = 0;
@@ -225,7 +265,7 @@ function keyPressed() {
         currentFG           = lookupTable[currentCase.days[currentDay].sections[currentSection].dialogs[currentSavedDialog].result.dialogs[currentDialog].background][1];
         currentDialog++;
         substate = "OBJECTION";
-        substateCounter = 120;
+        substateCounter = 60;
       }
       else {
         state = "FALSEOBJECTION";

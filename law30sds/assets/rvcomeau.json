@@ -26,6 +26,7 @@
             "text": "OVERRULED!",
             "image" : "judgeImg",
             "background" : "judgeBG",
+            "substate" : "OVERRULED",
             "speed" : 2
         }
     ],
@@ -204,9 +205,10 @@
                                     },
                                     {
                                         "name": "Judge",
-                                        "text": "Ill Allow It",
+                                        "text": "Sustained",
                                         "image" : "judgeImg",
                                         "background" : "judgeBG",
+                                        "substate" : "SUSTAINED",
                                         "speed" : 2
                                     }
                                 ]
@@ -232,6 +234,14 @@
                             "image" : "defendantImg",
                             "background" : "defendantBG",
                             "speed" : 2
+                        },
+                        {
+                            "name": "Prosecution",
+                            "text": "I OBJECT!!!",
+                            "image" : "prosecuterImg",
+                            "background" : "prosecuterBG",
+                            "substate" : "OBJECTIONCROWN",
+                            "speed" : 1
                         }
                     ]
                 }

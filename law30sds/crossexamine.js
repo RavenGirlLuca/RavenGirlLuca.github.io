@@ -6,6 +6,13 @@ function drawCrossExamine() {
     if (currentTextDelayPos >= currentTextDelay) {
       currentTextPos++;
       currentTextDelayPos = 0;
+
+      try {
+        if (currentTextPos % 2 == 0) {
+          bip.play();
+        }
+      }
+      catch {}
     }
   }
 

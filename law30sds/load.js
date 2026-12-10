@@ -1,6 +1,6 @@
 //GLOBAL VARIABLES
 
-let state = "DIALOG";
+let state = "START";
 let mouseIsClicked;
 
 let currentName         = "";
@@ -77,12 +77,33 @@ async function loadFonts() {
   umbara = await loadFont('/law30sds/assets/fonts/Umbara.otf');
 }
 
+//LOAD AUDIO
+
+let bip;
+let objection01;
+let objection02;
+let overruled01;
+let sustained01;
+
+async function loadAudio() {
+  //Load Audio
+  bip = await loadSound('/law30sds/assets/audio/sfx-bip.wav');
+  objection01 = await loadSound('/law30sds/assets/audio/objection01.ogg');
+  objection02 = await loadSound('/law30sds/assets/audio/objection02.ogg');
+  overruled01 = await loadSound('/law30sds/assets/audio/overruled01.ogg');
+  sustained01 = await loadSound('/law30sds/assets/audio/sustained01.ogg');
+}
+
 //LOOKUP TABLE
 
 let lookupTable = {};
 
 function buildLookupTable() {
   lookupTable = {
+    objection01,
+    objection02,
+    overruled01,
+    sustained01,
     defendantBG,
     prosecuterBG,
     judgeBG,
