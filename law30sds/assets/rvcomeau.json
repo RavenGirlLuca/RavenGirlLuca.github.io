@@ -40,24 +40,85 @@
                     "state" : "DIALOG",
                     "dialogs" : [
                         {
-                            "name": "Defendant",
-                            "text": "Blah Blah Blah.\nMore Yapping\nYap Balh Num Num\nThere Will be a Max of 4 Sentences",
+                            "name": "Court Clerk",
+                            "text": "Order in the court.\nAll rise please.",
+                            "image" : null,
+                            "background" : "judgeBG",
+                            "speed" : 2
+                        },
+                        {
+                            "name": "Court Clerk",
+                            "text": "Court is now in session.\nPlease be seated.",
+                            "image" : "judgeImg",
+                            "background" : "judgeBG",
+                            "speed" : 2
+                        },
+                        {
+                            "name": "Judge Ronald LeBlanc",
+                            "text": "Good morning counsel, I am Judge Ronald LeBlanc.\nIf counsel could introduce themselves.",
+                            "image" : "judgeImg",
+                            "background" : "judgeBG",
+                            "speed" : 2.5
+                        },
+                        {
+                            "name": "Kathryn Gregory",
+                            "text": "Good morning Your Honour.\nMy name is Kathryn Gregory,\nAnd this is my colleague from the Crown, William Richards.",
+                            "image" : "prosecuterImg",
+                            "background" : "prosecuterBG",
+                            "speed" : 2
+                        },
+                        {
+                            "name": "Mikael Bernard",
+                            "text": "Good morning Your Honour.\nMy name is Mikael Bernard,\nAnd these are my colleagues from the Defense,\nArnold Schwisberg and Karen Selick.",
                             "image" : "defendantImg",
                             "background" : "defendantBG",
                             "speed" : 2
                         },
                         {
-                            "name": "Prosecution",
-                            "text": "This is Just here\nTo test Multiple Lines Of Dialog",
-                            "image" : "prosecuterImg",
-                            "background" : "prosecuterBG",
-                            "speed" : 1
+                            "name": "Mikael Bernard",
+                            "text": "Our Defendant, Mr. Comeau\nis also present with us today.",
+                            "image" : "defendantImg",
+                            "background" : "defendantBG",
+                            "speed" : 2
                         },
                         {
-                            "name": "Judge",
-                            "text": "Im the Judge",
+                            "name": "Judge Ronald LeBlanc",
+                            "text": "All right.\nAre there any issues counsel wish to raise before we begin?\nNo?\nAlright, let's begin.",
                             "image" : "judgeImg",
                             "background" : "judgeBG",
+                            "speed" : 2.5
+                        }
+                    ]
+                },
+                {
+                    "state" : "DIALOG",
+                    "dialogs" : [
+                        {
+                            "name": "Judge Ronald LeBlanc",
+                            "text": "Court Clerk, could you please arraign Mr. Comeau.",
+                            "image" : "judgeImg",
+                            "background" : "judgeBG",
+                            "speed" : 2.5
+                        },
+                        {
+                            "name": "Court Clerk",
+                            "text": "Mr. Gerard Comeau of Tracadie, New Brunswick, is charged by way\nof Notice of Prosecution with the crime of\n\"Having or keeping liquor not purchased from the Corporation\"\nin Campbellton, New Brunswick, on October 6, 2012,",
+                            "image" : null,
+                            "background" : "judgeBG",
+                            "speed" : 2
+                        },
+                        {
+                            "name": "Court Clerk",
+                            "text": "An offence under section 134(b) of the\nNew Brunswick Liquor Control Act.\nGerard Comeau, how do you plead to this charge\nGuilty or Not Guilty?",
+                            "image" : null,
+                            "background" : "judgeBG",
+                            "speed" : 2
+                        },
+                        {
+                            "name": "Gerard Comeau",
+                            "text": "Not Guilty.",
+                            "image" : null,
+                            "background" : "defendantBG",
                             "speed" : 3
                         }
                     ]

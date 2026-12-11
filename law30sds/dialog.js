@@ -21,7 +21,9 @@ function drawDialog() {
 
   //DRAWS BG AND CHARACTER
   image(currentBG, 0, 0, width, height);
-  image(currentMG, 0, 0, width, height);
+  if (currentMG) {
+    image(currentMG, 0, 0, width, height);
+  }
   image(currentFG, 0, 0, width, height);
 
   //DIALOG BOX
